@@ -1,0 +1,98 @@
+{
+ "preset": "F_dumbbell_inverted",
+ "mass_rows": [
+  [
+   "handle_frame_rh",
+   "printed",
+   155.1
+  ],
+  [
+   "pi_tray",
+   "printed",
+   19.3
+  ],
+  [
+   "pi_stack_proxy",
+   "component",
+   170.0
+  ],
+  [
+   "x4_carriage",
+   "printed",
+   44.2
+  ],
+  [
+   "x4",
+   "component",
+   203.0
+  ],
+  [
+   "tilt_base_bottom",
+   "printed",
+   26.4
+  ],
+  [
+   "tilt_rocker_bottom",
+   "printed",
+   43.4
+  ],
+  [
+   "lidar_seat",
+   "printed",
+   21.4
+  ],
+  [
+   "lidar_plate_alu",
+   "component",
+   40.0
+  ],
+  [
+   "lidar",
+   "component",
+   265.0
+  ],
+  [
+   "fasteners_cables_est",
+   "component",
+   140
+  ]
+ ],
+ "mass_total_g": 1128.0,
+ "com_mm": [
+  5.9,
+  -17.0,
+  -17.0
+ ],
+ "overall_height_mm": 419.6,
+ "lidar_fov_intrusions": {},
+ "camera": {
+  "lens_left": {
+   "highest_occluder_elevation_deg": -69.5,
+   "by_part": {
+    "handle_frame_rh": -74.5,
+    "hand_proxy": -70.1,
+    "x4_carriage": -69.5,
+    "tilt_base_bottom": -78.7,
+    "tilt_rocker_bottom": -78.5,
+    "lidar_seat": -78.0,
+    "lidar_plate_alu": -78.0,
+    "lidar": -78.3
+   }
+  },
+  "lens_right": {
+   "highest_occluder_elevation_deg": -60.7,
+   "by_part": {
+    "handle_frame_rh": -68.8,
+    "pi_tray": -67.3,
+    "pi_stack_proxy": -60.7,
+    "hand_proxy": -70.1,
+    "x4_carriage": -69.6,
+    "tilt_base_bottom": -78.7,
+    "tilt_rocker_bottom": -78.5,
+    "lidar_seat": -78.0,
+    "lidar_plate_alu": -78.0,
+    "lidar": -78.3
+   }
+  }
+ }
+}

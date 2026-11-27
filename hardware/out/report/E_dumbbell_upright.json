@@ -1,0 +1,148 @@
+{
+ "preset": "E_dumbbell_upright",
+ "mass_rows": [
+  [
+   "handle_frame_rh",
+   "printed",
+   155.1
+  ],
+  [
+   "pi_tray",
+   "printed",
+   19.3
+  ],
+  [
+   "pi_stack_proxy",
+   "component",
+   170.0
+  ],
+  [
+   "x4_carriage",
+   "printed",
+   44.2
+  ],
+  [
+   "x4",
+   "component",
+   203.0
+  ],
+  [
+   "tilt_base_bottom",
+   "printed",
+   26.4
+  ],
+  [
+   "tilt_rocker_bottom",
+   "printed",
+   43.4
+  ],
+  [
+   "drop_cradle",
+   "printed",
+   69.9
+  ],
+  [
+   "lidar_plate_alu",
+   "component",
+   40.0
+  ],
+  [
+   "lidar",
+   "component",
+   265.0
+  ],
+  [
+   "fasteners_cables_est",
+   "component",
+   140
+  ]
+ ],
+ "mass_total_g": 1176.0,
+ "com_mm": [
+  -9.9,
+  -16.3,
+  -27.6
+ ],
+ "overall_height_mm": 437.6,
+ "lidar_fov_intrusions": {
+  "handle_frame_rh": {
+   "el_min": 46.3,
+   "el_max": 52.0,
+   "az_min": -82.0,
+   "az_max": -66.0,
+   "fov_cells_pct": 0.3
+  },
+  "pi_tray": {
+   "el_min": 43.9,
+   "el_max": 52.0,
+   "az_min": -112.0,
+   "az_max": -89.0,
+   "fov_cells_pct": 0.56
+  },
+  "pi_stack_proxy": {
+   "el_min": 39.1,
+   "el_max": 52.0,
+   "az_min": -106.0,
+   "az_max": -60.0,
+   "fov_cells_pct": 1.6
+  },
+  "hand_proxy": {
+   "el_min": 50.8,
+   "el_max": 52.0,
+   "az_min": -180.0,
+   "az_max": 179.0,
+   "fov_cells_pct": 0.7
+  },
+  "tilt_base_bottom": {
+   "el_min": 51.0,
+   "el_max": 51.6,
+   "az_min": -122.0,
+   "az_max": 122.0,
+   "fov_cells_pct": 0.04
+  },
+  "tilt_rocker_bottom": {
+   "el_min": 32.4,
+   "el_max": 52.0,
+   "az_min": -179.0,
+   "az_max": 178.0,
+   "fov_cells_pct": 17.63
+  },
+  "drop_cradle": {
+   "el_min": -7.0,
+   "el_max": 52.0,
+   "az_min": -180.0,
+   "az_max": 180.0,
+   "fov_cells_pct": 22.81
+  }
+ },
+ "camera": {
+  "lens_left": {
+   "highest_occluder_elevation_deg": -69.2,
+   "by_part": {
+    "handle_frame_rh": -74.7,
+    "hand_proxy": -70.1,
+    "x4_carriage": -69.2,
+    "tilt_base_bottom": -78.7,
+    "tilt_rocker_bottom": -78.5,
+    "drop_cradle": -75.3,
+    "lidar_plate_alu": -77.2,
+    "lidar": -78.2
+   }
+  },
+  "lens_right": {
+   "highest_occluder_elevation_deg": -60.7,
+   "by_part": {
+    "handle_frame_rh": -68.8,
+    "pi_tray": -67.3,
+    "pi_stack_proxy": -60.7,
+    "hand_proxy": -70.1,
+    "x4_carriage": -69.2,
+    "tilt_base_bottom": -78.7,
+    "tilt_rocker_bottom": -78.5,
+    "drop_cradle": -75.3,
+    "lidar_plate_alu": -77.2,
+    "lidar": -78.2
+   }
+  }
+ }
+}
