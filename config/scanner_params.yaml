@@ -1,0 +1,257 @@
+# trv_scan — config/scanner_params.yaml (skeleton v1.2)
+# Single source of truth for CAD, URDF/TF, thresholds. Spec: trv_scan_spec_v1.0.md
+# Value states:  set = decided | default = provisional, tune at gate | MEASURE = fill at physical checkpoint (null until then)
+# Agents MUST fail fast if a parameter they need is null.
+
+meta:
+  spec_version: "1.2"
+  units: {length: mm, angle: deg, mass: g, power: w}
+
+variants:
+  build_phase: p0_adjustable   # p0_adjustable | p1_integrated
+  cam_variant: x4              # x4 | dual_imx477 | both   (D4 OPEN; default provisional)
+  carrier: handheld            # handheld | robot_fixed | robot_arm | pole
+  battery_location: remote     # default follows the active preset; on_handle = V-plate adapter on a free end
+  pitch_variant: hinge         # hinge (A12-H) | wedge (A12-W)
+  gnss_fitted: true            # recommended fit since v1.0.1 (guide + georeference)
+  keyframe_source: auto        # auto | pano | csi_aux | offline   (x4 live frames pending G-CAM-5)
+  rain_kit: false              # deferred to P1
+  handedness: right            # right | left (mirror of handle_d_guard)
+  pwr_dual_inlet: false
+
+print:
+  printer: bambu_a1
+  build_volume_mm: [256, 256, 256]
+  part_bbox_max_mm: 250
+  fit_clear_mm: 0.2
+  press_fit_mm: -0.05
+  wall_perimeters_min: 4
+  infill_pct: 35
+  insert_m3_hole_d_mm: 4.1
+  insert_m3_depth_mm: 6.5
+  insert_m2p5_hole_d_mm: 3.5   # default; verify against purchased inserts
+
+lidar:                          # Livox Mid-360S
+  body_mm: [65, 65, 60]         # DATASHEET
+  mass_g: 265                   # DATASHEET
+  fov_v_deg: [-7, 52]           # DATASHEET
+  oc_above_base_mm: null        # FROM_DOC: optical-centre height from the Livox Mid-360S coordinate drawing (agent reads the manual; not a physical measurement)
+  bolt_pattern: FROM_STEP       # take from Livox STEP, do not type
+  imu_offset_m: [-0.011, -0.02329, 0.04412]   # Mid-360 config; VERIFY for Mid-360S
+  supply_v: [9, 27]
+  power_typ_w: 6.5
+  power_peak_w: 18
+  sensor_ip: null               # MEASURE (label on unit, 192.168.1.1XX)
+
+compute:
+  pi5_board_mm: [85, 56]
+  pi5_hole_pattern_mm: [58, 49]
+  pi5_mass_g: null              # MEASURE
+  nvme_board: waveshare_pcie_to_m2_board_d_rev2
+  nvme_stack_height_mm: null    # MEASURE (Pi + Active Cooler + Board D + SSD)
+  nvme_stack_mass_g: null       # MEASURE
+  gpio: {pps_in: 18, buzzer_pwm: 13, status_led: 26}
+  gpio_header_accessible_with_board_d: null   # MEASURE (CP-0)
+  vent_area_mm2: 600            # default; G-ENV-2
+  fan_mm: 0                     # 0 = Active Cooler only
+
+x4:                             # Insta360 X4 (original, 2024). Value sources:
+                                #   OFFICIAL = Insta360 spec/manual
+                                #   MODEL    = hand-modelled STEP "A - X4 v5" (user-supplied, 2026-11-27); rounded to ~0.5 mm,
+                                #              deviates from OFFICIAL by +0.4 (height), -0.3 (body thickness), +0.7/side (lens bulge)
+                                #              -> nominal only, tolerance +/-0.5 unless noted. Do not redistribute the model file.
+                                #   MEASURE  = still null, physical checkpoint CP-0
+  body_w_mm: 46.0               # OFFICIAL (MODEL: 45.5 flat + 0.2/0.3 raised side panels)
+  body_t_mm: 26.3               # OFFICIAL, without lenses (MODEL: 26.0)
+  body_h_mm: 123.6              # OFFICIAL (MODEL: 124.0)
+  depth_over_lenses_mm: 37.6    # OFFICIAL (MODEL: 39.0 -> do not use model for lens protrusion)
+  lens_protrusion_mm: 5.65      # derived from OFFICIAL, per side, assumes symmetry
+  mass_g: 203                   # OFFICIAL, with battery; verify on scale at CP-0
+  tripod_thread: "1/4-20"
+  tripod_offset_w_mm: 0.0       # MODEL: centred in width
+  tripod_offset_t_mm: 0.0       # MODEL shows 0.5 toward screen side; within model error -> treat as centred, verify
+  base_plate_mm: [25.5, 9.4, 1.5]   # MODEL: fold-out thumb-screw plate footprint (thickness-wise x width-wise x depth)
+  lens_center_from_base_mm: 104.5   # MODEL, +/-0.7 (19.5 from top in a 124.0-high model)
+  lens_ring_d_mm: 32.0          # MODEL: lens base ring; bayonet step d=28
+  lens_ring_low_edge_from_base_mm: 88.5   # MODEL: 104.5 - 16
+  screen_span_from_base_mm: [20.5, 81.5]  # MODEL, front face, 41.5 wide
+  corner_r_mm: 8.0              # MODEL: body corners seen from front
+  edge_fillet_front_mm: 2.0     # MODEL
+  edge_fillet_back_mm: 3.0      # MODEL
+  grip_zone_from_base_mm: [0, 85]   # derived: prismatic section below lens ring, 3.5 margin
+  door_removable: true          # OFFICIAL: pull-off cover, re-hooks on a metal bar
+  port_side: null               # MEASURE (model shows only decorative side panels; cannot identify the USB door)
+  port_recess_w_mm: null        # MEASURE (door removed)
+  port_recess_h_mm: null        # MEASURE
+  port_recess_d_mm: null        # MEASURE
+  port_center_from_base_mm: null    # MEASURE
+  usb_plug_overmould_mm: null   # MEASURE: [l, w, t] of chosen right-angle plug
+  px_per_deg: 21.3              # GEOMETRY (8K equirect)
+
+imx477:                         # A5 optional
+  board_mm: [38, 38]
+  mount: cs
+  cs_flange_mm: 17.526
+  lens: {model: entaniya_m12_280, d_mm: 64, l_mm: 43, mass_g: 175, image_circle_mm: 4.2, back_focus_mm: 2.42}
+  adapter_len_mm: null          # MEASURE (Entaniya CS adapter)
+  cam_axis_yaw_deg: [90, -90]
+  cam_baseline_mm: 130          # default, from CAD
+  px_per_deg: 9.7               # GEOMETRY (full-res)
+  fisheye_train_max_theta_deg: 105   # default; G-CAM-3
+
+battery:                        # SmallRig VB99 SE 4608
+  body_mm: [112, 72, 53.8]      # DATASHEET
+  mass_g: 595                   # DATASHEET
+  usable_wh: 84
+  v_shutdown: 11.6
+  vb_button_guard: true
+  dtap_ext_len_mm: 1500
+  vplate_bolt_pattern: null     # MEASURE (purchased plate)
+
+interfaces:
+  if_datum: {type: arca_38, plate_len_mm: 60, stop: true, pin_d_mm: 4, pin_count: 2, bolt: "1/4-20", bolt_count: 2}
+  if_deck: {bolt: m3, pattern_mm: [50, 30], pin_d_mm: 3, pin_count: 2}       # default
+  if_acc: {bolt: m3, pitch_mm: 20, pin_d_mm: 3, count: 3}
+  if_bay: {bolt: m3, pattern_mm: [70, 50]}                                    # default
+  if_pwr_in: {connector: xt30_pair}                                           # default; any locking inline DC
+
+head_rail:                      # P0 adjustable rig (spec 9A)
+  size_mm: [160, 60, 8]
+  grid_pitch_mm: 10
+  bolt: m4
+  dowel_d_mm: 3
+  reversible: true              # symmetric stop/pin pattern on IF-DATUM
+  mast_seg_h_mm: 20
+  x4_riser_step_mm: 10
+  lidar_tilt_wedges_deg: [0, 10, 20]
+  fov_margin_mm: 3
+
+head_config:                    # each end: {attach: x4 | lidar | head_rail | battery | none, tilt_deg, lidar_inverted, cradle}
+  # tilt_deg sign: positive = forward edge of the attached sensor goes down. +x = forward.
+  active: F_dumbbell_inverted   # first-pass validator: F clears the LiDAR FOV; E as drawn does not (see spec 9A.7)
+  presets:
+    E_dumbbell_upright:
+      top:    {attach: x4, tilt_deg: 0, x4_yaw_deg: 0}
+      bottom: {attach: lidar, lidar_inverted: false, cradle: drop_cradle, tilt_deg: 22.5}
+      battery_location: remote
+    F_dumbbell_inverted:
+      top:    {attach: x4, tilt_deg: 0, x4_yaw_deg: 0}
+      bottom: {attach: lidar, lidar_inverted: true, cradle: none, tilt_deg: -22.5}
+      battery_location: remote
+    A_x4_front:
+      top:    {attach: head_rail, tilt_deg: 22.5, x4_x_mm: 50, x4_riser_mm: 0, x4_yaw_deg: 0, lidar_x_mm: -30, lidar_height_mm: AUTO, lidar_local_tilt_deg: 0, head_reversed: false}
+      bottom: {attach: battery}
+      battery_location: on_handle
+    B_lidar_front:
+      top:    {attach: head_rail, tilt_deg: 22.5, x4_x_mm: 50, x4_riser_mm: 0, x4_yaw_deg: 0, lidar_x_mm: -30, lidar_height_mm: AUTO, lidar_local_tilt_deg: 0, head_reversed: true}
+      bottom: {attach: battery}
+      battery_location: on_handle
+    C_lidar_tilt:
+      top:    {attach: head_rail, tilt_deg: 0, x4_x_mm: 50, x4_riser_mm: 0, x4_yaw_deg: 0, lidar_x_mm: -30, lidar_height_mm: AUTO, lidar_local_tilt_deg: 20, head_reversed: false}
+      bottom: {attach: battery}
+      battery_location: on_handle
+    D_lenses_fore_aft:
+      top:    {attach: head_rail, tilt_deg: 22.5, x4_x_mm: 50, x4_riser_mm: 0, x4_yaw_deg: 90, lidar_x_mm: -30, lidar_height_mm: AUTO, lidar_local_tilt_deg: 0, head_reversed: false}
+      bottom: {attach: battery}
+      battery_location: on_handle
+  # AUTO = lowest mast height (mast_seg_h_mm steps) passing the validator's FOV clearance rule
+
+drop_cradle:                    # LiDAR upright at the bottom end
+  neck_min_mm: AUTO             # validator: hand (r = hand_radius_mm) must stay above the +52 deg edge at tilt 0
+  hand_radius_mm: 50
+  spine_side: rear
+  spine_w_mm: 8
+
+handle:
+  type: d_guard
+  grip_d_mm: 36
+  grip_len_mm: 125
+  guard_hand_gap_mm: 44         # default; fit check with glove
+  guard_bar_mm: 8
+  pi_tray_side: outer
+  pi_tray_quick_release: false
+  end_interfaces: [top, bottom]  # identical IF-END, symmetric pins, reversible
+  vplate_position: free_end
+  carrier_rail_reserve: true
+
+layout:
+  deck_drop_margin_mm: 5        # deck_drop >= r_max*tan(7deg) + margin
+  gnss_height_above_lidar_mm: 35
+  gnss_stalk_w_mm: 8
+  com_target_from_grip_axis_mm: 30
+  head_mass_max_g: 1200
+  head_mass_max_with_gnss_g: 1275
+
+pitch:
+  pitch_deg: 22.5               # default LiDAR tilt magnitude; G-MECH-4 / G-LAYOUT-1
+  pitch_range_deg: [-45, 45]
+  pitch_step_deg: 7.5           # two staggered dowel rows, 15 deg pitch each
+  detent_arc_r_mm: 30
+  detent_pin_d_mm: 3
+  pivot_bolt: m5
+  pitch_pivot_offset_mm: [0, 0, 0]   # set from CAD so pivot is near head COM
+  wedge_angles_deg: [0, 10, 15, 20, 25, 30]
+  imu_pitch_check_tol_deg: 2
+
+carrier:
+  carrier_bolt_pattern: null    # open (robot plate / ISO 9409-1 flange)
+  carrier_height_m: null
+  arm_payload_kg: null
+
+sealing:
+  lid_overlap_mm: 8
+  gasket_groove_mm: [2.4, 1.8]
+  gasket_cord_d_mm: 2.0
+  gasket_compression_pct: [15, 25]
+  gland: pg7
+  x4_cable_d_mm: null           # MEASURE
+
+frames:                         # nominals are GENERATED from CAD, never hand-typed
+  parent: scanner_base
+  generated_file: urdf/scanner.urdf.xacro
+  children: [lidar_link, imu_link, pano_link, cam0_optical, cam1_optical, gnss_arp]
+
+recording:
+  storage: mcap
+  compression: zstd_fast
+  max_bag_size_gib: 4
+  default_profile: R0
+  preflight: {disk_min_gb: 20, ptp_offset_max_us: 50}
+
+coach:
+  blur_budget_px: 2
+  exposure_assumed_s: 0.01      # X4 has no per-frame exposure over USB; set to configured shutter
+  v_max_mps: 1.2
+  loop_max_m: 80
+  coach_voxel_m: 0.15
+  min_pts_per_voxel: 5
+  view_bins: 26
+  view_min_bins: 3
+  view_max_grazing_deg: 70
+  view_max_range_m: 8
+  hint_min_interval_s: 5
+  shock_accel_g: 4              # default; tune
+  cpu_budget_cores: 1
+  ram_budget_mb: 1024
+
+guide:
+  enabled: true
+  poi_db: config/guide/poi_region.sqlite   # built per trip
+  poi_trigger_radius_m: 80      # default; tune on walks (G-GUIDE-1)
+  avoid_warn_radius_m: 150      # default
+  min_gnss_tier: T3
+  keyframe_hz: 1.0
+  keyframe_max_px: 1280
+  voice_priority: [health, coach, guide]
+
+gnss:
+  receiver: um980_usb
+  log_raw: true
+  gnss_enabled: true
+  ntrip_profiles_file: config/ntrip_profiles.yaml
+
+network:
+  sensor_lan: 192.168.1.0/24
+  robot_lan: 10.42.0.0/24
+  rmw: rmw_zenoh_cpp
+  ros_domain_id: 42             # default
