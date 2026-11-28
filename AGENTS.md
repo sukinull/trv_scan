@@ -37,6 +37,7 @@ its ROS 2 software.
 | `docs/interfaces/` | Interfaces shared with the trv_bot workstream | change only by explicit decision |
 | `docs/gates/` | Physical test (gate) reports + template | owner (measurements), agents (analysis) |
 | `tools/` | Small helper scripts | agents |
+| `vendor_models/` | Vendor STEP files (Livox, Pi 5, X4). Git-ignored: create it locally at the repo root; never commit | owner |
 
 ## Commands
 

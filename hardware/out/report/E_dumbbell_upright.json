@@ -66,53 +66,46 @@
  "overall_height_mm": 437.6,
  "lidar_fov_intrusions": {
   "handle_frame_rh": {
-   "el_min": 46.3,
-   "el_max": 52.0,
+   "el_min": 47.2,
+   "el_max": 51.9,
    "az_min": -82.0,
    "az_max": -66.0,
-   "fov_cells_pct": 0.3
+   "fov_cells_pct": 0.24
   },
   "pi_tray": {
-   "el_min": 43.9,
+   "el_min": 44.6,
    "el_max": 52.0,
-   "az_min": -112.0,
-   "az_max": -89.0,
-   "fov_cells_pct": 0.56
+   "az_min": -111.0,
+   "az_max": -94.0,
+   "fov_cells_pct": 0.51
   },
   "pi_stack_proxy": {
-   "el_min": 39.1,
+   "el_min": 39.8,
    "el_max": 52.0,
-   "az_min": -106.0,
+   "az_min": -105.0,
    "az_max": -60.0,
-   "fov_cells_pct": 1.6
+   "fov_cells_pct": 1.45
   },
   "hand_proxy": {
-   "el_min": 50.8,
+   "el_min": 51.6,
    "el_max": 52.0,
    "az_min": -180.0,
    "az_max": 179.0,
-   "fov_cells_pct": 0.7
-  },
-  "tilt_base_bottom": {
-   "el_min": 51.0,
-   "el_max": 51.6,
-   "az_min": -122.0,
-   "az_max": 122.0,
-   "fov_cells_pct": 0.04
+   "fov_cells_pct": 0.34
   },
   "tilt_rocker_bottom": {
-   "el_min": 32.4,
+   "el_min": 35.3,
    "el_max": 52.0,
-   "az_min": -179.0,
+   "az_min": -178.0,
    "az_max": 178.0,
-   "fov_cells_pct": 17.63
+   "fov_cells_pct": 15.08
   },
   "drop_cradle": {
-   "el_min": -7.0,
+   "el_min": -6.6,
    "el_max": 52.0,
    "az_min": -180.0,
    "az_max": 180.0,
-   "fov_cells_pct": 22.81
+   "fov_cells_pct": 21.47
   }
  },
  "camera": {

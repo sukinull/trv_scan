@@ -12,10 +12,8 @@ Params: `scanner_params.yaml` spec_version 1.2
 | tilt_rocker | 70.0 x 63.0 x 62.0 | 57.8 | 0.0000 | PASS |
 | x4_carriage | 70.0 x 52.0 x 33.0 | 58.9 | 0.0000 | PASS |
 | lidar_seat | 70.0 x 70.0 x 6.0 | 28.5 | 0.0000 | PASS |
-| drop_cradle | 85.5 x 70.0 x 87.0 | 93.2 | 0.0000 | PASS |
+| drop_cradle | 85.4 x 70.0 x 87.0 | 93.2 | 0.0000 | PASS |
 | lidar_plate_alu_drill_template | 70.0 x 70.0 x 3.0 | 14.6 | 0.0000 | PASS |
-
-**LiDAR optical-centre height is PROVISIONAL (47.0 mm above base, not from the Livox drawing).** FOV numbers below move with it.
 
 ## Preset E_dumbbell_upright
 
@@ -40,13 +38,12 @@ LiDAR FOV intrusions (sensor-frame elevation, deg; azimuth 0 = forward, +-180 = 
 
 | Part | el min | el max | az min | az max | % of FOV band |
 |---|---|---|---|---|---|
-| handle_frame_rh | 46.3 | 52.0 | -82.0 | -66.0 | 0.3 |
-| pi_tray | 43.9 | 52.0 | -112.0 | -89.0 | 0.56 |
-| pi_stack_proxy | 39.1 | 52.0 | -106.0 | -60.0 | 1.6 |
-| hand_proxy | 50.8 | 52.0 | -180.0 | 179.0 | 0.7 |
-| tilt_base_bottom | 51.0 | 51.6 | -122.0 | 122.0 | 0.04 |
-| tilt_rocker_bottom | 32.4 | 52.0 | -179.0 | 178.0 | 17.63 |
-| drop_cradle | -7.0 | 52.0 | -180.0 | 180.0 | 22.81 |
+| handle_frame_rh | 47.2 | 51.9 | -82.0 | -66.0 | 0.24 |
+| pi_tray | 44.6 | 52.0 | -111.0 | -94.0 | 0.51 |
+| pi_stack_proxy | 39.8 | 52.0 | -105.0 | -60.0 | 1.45 |
+| hand_proxy | 51.6 | 52.0 | -180.0 | 179.0 | 0.34 |
+| tilt_rocker_bottom | 35.3 | 52.0 | -178.0 | 178.0 | 15.08 |
+| drop_cradle | -6.6 | 52.0 | -180.0 | 180.0 | 21.47 |
 
 Camera: highest world elevation at which any rig part is visible, per lens:
 

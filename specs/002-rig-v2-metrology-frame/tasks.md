@@ -18,6 +18,8 @@ description: "Task list for field-test rig v2"
 ## Phase 2: Foundational
 
 - [ ] T005 🤖 Fetch vendor geometry: Livox Mid-360S STEP/drawing (hole pattern, optical centre), Raspberry Pi 5 STEP; record values + source in `config/scanner_params.yaml`
+  - [X] Livox Mid-360S: read from the vendor STEP (owner-supplied 2026-11-28) → `lidar.*` in params (M3 pattern 48 × 36, locating hole + slot, FOV apex heights 42.83 / 46.40 mm)
+  - [ ] Raspberry Pi 5: owner has `rpi-5b_no_graphics.step` in `vendor_models/`; read envelope, port openings and the 58 × 49 M2.5 pattern locally
 - [ ] T006 🤖 Port the validator (LiDAR blockage, camera occlusion, mass/COM) to `hardware/cad_v2/gates.py`; add rear-wedge logic and first-mode estimate per support
 - [ ] T007 [P] 🤖 `hardware/cad_v2/joints.py`: insert boss, three-pad seat, dowel pair, compression-limiter hole, tongue-and-groove lip, slot + washer, cantilever snap, quarter-turn lock — each with a section render and a test
 - [ ] T008 [P] 🤖 Fit-ladder generator (insert hole, dowel press, slide, snap) → `hardware/out_v2/coupons/`

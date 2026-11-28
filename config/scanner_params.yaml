@@ -31,17 +31,33 @@ print:
   insert_m3_depth_mm: 6.5
   insert_m2p5_hole_d_mm: 3.5   # default; verify against purchased inserts
 
-lidar:                          # Livox Mid-360S
-  body_mm: [65, 65, 60]         # DATASHEET
+lidar:                          # Livox Mid-360S. VENDOR_STEP = read from Livox's official STEP files
+                                # (MID-360S_ASM 2025-06-12 and the FOV variant 2025-07-08), supplied by the owner 2026-11-28.
+                                # The STEP files are NOT in the repo (vendor_models/ is git-ignored); numbers only.
+                                # Sensor frame used here: origin = centre of the base face, z up, connector on the rear face.
+  body_mm: [64.89, 64.89, 60.0]  # VENDOR_STEP (datasheet: 65 x 65 x 60)
+  connector_protrusion_mm: 5.86  # VENDOR_STEP: M12 socket boss beyond the rear face (cable/plug needs more)
   mass_g: 265                   # DATASHEET
-  fov_v_deg: [-7, 52]           # DATASHEET
-  oc_above_base_mm: null        # FROM_DOC: optical-centre height from the Livox Mid-360S coordinate drawing (agent reads the manual; not a physical measurement)
-  bolt_pattern: FROM_STEP       # take from Livox STEP, do not type
+  fov_v_deg: [-7, 52]           # DATASHEET; confirmed by the cone angles in the vendor FOV model
+  fov_apex_lower_above_base_mm: 42.83   # VENDOR_STEP: apex of the -7 deg boundary cone
+  fov_apex_upper_above_base_mm: 46.40   # VENDOR_STEP: apex of the +52 deg boundary cone
+  oc_above_base_mm: 44.6        # midpoint of the two apexes; used where a single origin is needed (feature-001 validator)
+  mount_holes:                  # VENDOR_STEP: 4x M3 (dia 2.5 tap drill in the model), 4.8 mm deep
+    thread: m3
+    depth_mm: 4.8
+    pattern_mm: [48.0, 36.0]    # 48 along fore-aft (connector axis), 36 lateral; holes at (+-24, +-18)
+  locating:                     # VENDOR_STEP: dia 3 hole + dia 3 slot on the lateral centreline, 1.5 mm deep
+    pin_d_mm: 3.0
+    depth_mm: 1.5
+    hole_xy_mm: [0.0, -16.0]    # (fore-aft, lateral)
+    slot_xy_mm: [0.0, 23.0]     # slot centre; slot is 2 mm long in the lateral direction (22..24)
+  base_cover_screws_xy_mm: [29.2, 27.5]   # VENDOR_STEP: 4 housing screws at (+-29.2, +-27.5), heads dia 4 flush zone - keep clear
+  bolt_pattern: [48.0, 36.0]    # kept for older code; same as mount_holes.pattern_mm
   imu_offset_m: [-0.011, -0.02329, 0.04412]   # Mid-360 config; VERIFY for Mid-360S
   supply_v: [9, 27]
   power_typ_w: 6.5
   power_peak_w: 18
-  sensor_ip: null               # MEASURE (label on unit, 192.168.1.1XX)
+  sensor_ip: null               # label on the unit (192.168.1.1XX); needed by software only
 
 compute:
   pi5_board_mm: [85, 56]

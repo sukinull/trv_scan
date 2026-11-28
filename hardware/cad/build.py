@@ -11,7 +11,7 @@ P = pt.load_params(PARAMS)
 D = pt.D
 os.makedirs(OUT + "/step", exist_ok=True); os.makedirs(OUT + "/stl", exist_ok=True); os.makedirs(OUT + "/report", exist_ok=True)
 
-OC_ABOVE_BASE = P["lidar"].get("oc_above_base_mm") or 47.0      # PROVISIONAL until read from the Livox drawing
+OC_ABOVE_BASE = P["lidar"].get("oc_above_base_mm") or 47.0      # from the vendor STEP via params; 47.0 only if the key is missing
 OC_PROVISIONAL = P["lidar"].get("oc_above_base_mm") is None
 HAND_R = P["drop_cradle"]["hand_radius_mm"]
 L = P["handle"]["grip_len_mm"]; EZ = D["end_block"][2]
