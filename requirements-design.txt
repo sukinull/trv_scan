@@ -1,0 +1,4 @@
+# Feature 002 design loop (local machine). build123d-mcp itself is started by uv via .mcp.json.
+build123d
+bd_warehouse
+ocp_vscode

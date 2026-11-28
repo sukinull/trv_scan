@@ -10,7 +10,10 @@ its ROS 2 software.
 3. The active feature directory `specs/NNN-name/` — `spec.md` (what/why), `plan.md` (how),
    `tasks.md` (ordered work, with `[ ]` / `[X]` state).
 4. `config/scanner_params.yaml` — every dimension, threshold and preset. `null` = not measured yet.
-5. `docs/design/system_design_spec.md` — system-level design record (background, decision
+5. For any mechanical work: `docs/design/DESIGN_RULES.md` (how to design), 
+   `docs/design/engineering_requirements.md` (ER-01…ER-12), `docs/design/brief.md`,
+   `docs/design/design_elements.md` (reuse before inventing).
+6. `docs/design/system_design_spec.md` — system-level design record (background, decision
    register, geometry, gates). Long; search it, do not load it whole unless needed.
 
 ## Repository map
@@ -22,7 +25,11 @@ its ROS 2 software.
 | `specs/NNN-name/` | Feature spec, plan, research, tasks, checklists | agents + owner |
 | `specs/ROADMAP.md` | Feature list and status | agents + owner |
 | `config/` | `scanner_params.yaml` — single source of truth | agents (values), owner (measurements) |
-| `hardware/cad/` | CadQuery part generators, build + validator | agents |
+| `hardware/cad/` | Feature 001: CadQuery massing model + validator (reference) | agents |
+| `hardware/cad_v2/` | Feature 002: build123d design sources (to be created) | agents |
+| `docs/prompts/` | Stage prompts S1…S7 for the design workflow | owner pastes, agents follow |
+| `.claude/agents/mech-reviewer.md` | Read-only engineering review sub-agent | run before any print |
+| `docs/setup/` | Local environment setup (Windows) | owner |
 | `hardware/tests/` | pytest checks for CAD and validator | agents |
 | `hardware/out/` | Generated STEP/STL/reports/previews (committed snapshot of the last build) | generated — never hand-edit |
 | `software/` | ROS 2 workspaces (not started; see its README) | agents |
@@ -33,12 +40,17 @@ its ROS 2 software.
 
 ## Commands
 
+Cross-platform (PowerShell, cmd, bash):
+
 ```bash
-make setup     # install Python dependencies (cadquery, numpy, pyyaml, matplotlib, pytest)
-make cad       # build parts, export STEP/STL, run the configuration validator -> hardware/out/
-make test      # pytest hardware/tests
-make clean     # remove hardware/out
+python tools/run.py setup    # install Python dependencies
+python tools/run.py cad      # feature-001 build + validator -> hardware/out/
+python tools/run.py test     # pytest hardware/tests
+python tools/run.py calcs    # engineering estimates (resonance, isolator, extrinsic budget)
 ```
+
+`make setup|cad|test|clean` does the same on Linux/macOS/WSL. The design loop for feature 002 uses
+the `build123d-mcp` server declared in `.mcp.json` (render, measure, printability checks, export).
 
 ## Working rules (short form of the constitution)
 - Never present a computed or estimated value as measured. Tag numbers: `[DATASHEET]`,
@@ -53,6 +65,11 @@ make clean     # remove hardware/out
 - Do not change `IF-*` interfaces, the constitution or recorded decisions without the owner.
 - Label every task and result as unattended (agent) or physical checkpoint (human + hardware).
 - English for artifacts; the owner is addressed in Traditional Chinese.
+- Never ask the owner to measure precisely (calipers only). Absorb unknown dimensions in the
+  design; use printed go/no-go ladders; verify by software.
+- Sensors that share a calibration are joined through metal only; printed parts are the shell.
+- Show, do not tell: every claimed feature needs a render or section; decisions go to the owner as
+  pictures with 2–3 options.
 
 ## Spec Kit workflow
 New work starts as a feature: `/speckit-specify` → (`/speckit-clarify`) → `/speckit-plan` →
@@ -61,7 +78,9 @@ follow the same order by hand using the templates in `.specify/templates/` and t
 `.specify/scripts/bash/create-new-feature.sh`. One branch per feature, named like its directory.
 
 ## Current state (2026-11-28)
-- Feature `001-p0-adjustable-rig`: first-pass CAD exists and is computed-only; nothing has been
-  printed. Preset F (X4 on top, LiDAR inverted below the handle) passes the validator; preset E
-  does not. See `specs/001-p0-adjustable-rig/tasks.md` for what is open.
+- Feature `001-p0-adjustable-rig`: block-level massing model + configuration validator, computed
+  only. Kept as reference; its mechanical concept is superseded.
+- Feature `002-rig-v2-metrology-frame` (active): redesign around a metal metrology frame,
+  kinematic seats and tolerance-absorbing printed parts. Documents and estimates are done; no v2
+  geometry exists yet. Next task: T003/T004 in `specs/002-rig-v2-metrology-frame/tasks.md`.
 - Software features are planned in `specs/ROADMAP.md` but not specified yet.

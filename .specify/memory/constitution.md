@@ -58,6 +58,20 @@ configuration validator (LiDAR field-of-view intrusion, camera occlusion, mass/c
 collisions) before anything is printed. Software is tested by replaying recorded bags before
 hardware runs. Nodes run headless.
 
+### VIII. Design around uncertainty — the owner is not a metrology lab
+The owner has calipers only. No design, assembly step or verification may depend on a real-world
+dimension known better than ±0.5 mm. Unknown or variable dimensions are absorbed by the design
+(slots, oversize holes, clamps, shims, compliant pads, adjustable stops); fits are chosen from
+printed go/no-go ladders; hole patterns are transferred with jigs; behaviour is verified by
+software on recorded data. Vendor geometry and bought hardware are preferred over new geometry.
+Asking the owner to measure precisely is a design failure, not a checkpoint.
+
+### IX. The metrology loop is metal and separate
+The load path between sensors that share a calibration consists only of metal (or equivalent
+closed-section) members. Printed parts form the handling shell, touch the metrology loop on three
+pads, and never carry bolt preload directly. Adjustment and vibration isolation live at a single
+carrier interface. Sensor supports are sized by an estimated first mode, not by appearance.
+
 ## Engineering Constraints
 
 - Language: English for all specs, code and technical artifacts; Traditional Chinese for
@@ -90,4 +104,4 @@ or redefined; MINOR: principle or section added; PATCH: clarification). Reviews 
 changes check compliance with the principles above; deviations are recorded in the plan's
 Complexity Tracking table with a justification. Runtime guidance for agents is in `AGENTS.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 1.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28 (added VIII, IX at the owner's request)
