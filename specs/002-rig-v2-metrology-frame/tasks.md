@@ -12,7 +12,7 @@ description: "Task list for field-test rig v2"
 
 - [X] T001 🤖 Engineering requirements, design rules, brief, elements library, prompts, reviewer agent in `docs/` and `.claude/agents/`
 - [X] T002 🤖 Estimates script and tests: `tools/eng_calcs.py`, `hardware/tests/test_eng_calcs.py`
-- [ ] T003 🖨 Owner: install the local environment (`docs/setup/windows_setup.md`) and confirm the agent can render a test cube
+- [X] T003 🖨 Owner: install the local environment (`docs/setup/windows_setup.md`) and confirm the agent can render a test part — smoke test passed 2026-11-28 (40 × 20 mm plate rendered and measured locally)
 - [ ] T004 🤖 Create `hardware/cad_v2/` skeleton: `params.py`, `render.py` (2×2 grid, exploded, sections, FOV overlay, decision sheet), `gates.py`
 
 ## Phase 2: Foundational

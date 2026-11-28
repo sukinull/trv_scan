@@ -9,5 +9,5 @@
 - [x] CHK003 "No precise measuring" is a requirement with its own success criterion (FR-010, SC-005)
 - [x] CHK004 Success criteria measurable; estimates labelled as such
 - [x] CHK005 Scope bounded: sealing and alignment-estimation software excluded
-- [ ] CHK006 Owner has reviewed thresholds (0.05°, 25° wedge, 150 Hz, 1.65 kg)
+- [x] CHK006 Owner has reviewed thresholds (0.05°, 25° wedge, 150 Hz, 1.65 kg) — agreed 2026-11-28
 - [ ] CHK007 Bought-hardware candidates verified against vendor data (task T009)
